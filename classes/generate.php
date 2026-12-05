@@ -1026,11 +1026,16 @@ VIEW;
 		}
 
 		$migration_name = ucfirst(strtolower($migration_name));
+		// New cores isolate each component without initializing the migration
+		// database during generation. Older cores retain the legacy namespace.
+		$migration_namespace = class_exists('\\Migrate_Namespace')
+			? \Migrate_Namespace::for_component($module ?: 'default', $module ? 'module' : 'app')
+			: 'Fuel\\Migrations';
 
 		$migration = <<<MIGRATION
 <?php
 
-namespace Fuel\Migrations;
+namespace {$migration_namespace};
 
 class {$migration_name}
 {
