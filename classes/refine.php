@@ -72,7 +72,7 @@ class Refine
 
 			ksort($possibilities);
 
-			if ($possibilities and current($possibilities) <= 5)
+			if ($possibilities and key($possibilities) <= 5)
 			{
 				throw new Exception(sprintf('Task "%s" does not exist. Did you mean "%s"?', $task, current($possibilities)));
 			}
