@@ -1811,7 +1811,7 @@ CLASS;
 							$option = array_shift($part_matches);
 							if (count($part_matches) > 0)
 							{
-								$option = $part_matches[0];
+								$part_matches = $part_matches[0];
 							}
 							else
 							{
