@@ -35,7 +35,7 @@ class Package
 			return;
 		}
 
-		$config = \Config::load('package');
+		$config = \Config::load('package', false, true);
 
 		$version = \Cli::option('version', 'master');
 

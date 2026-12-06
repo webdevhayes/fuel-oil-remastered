@@ -327,7 +327,7 @@ HELP;
 
 	public static function help()
 	{
-		echo <<<HELP
+		$output = <<<HELP
 
 Usage:
   php oil [console|generate|package|refine|help|server|test]
@@ -355,6 +355,7 @@ Documentation:
 
 HELP;
 
+		echo $output;
 	}
 
 	protected static function _clear_args($actions = array())

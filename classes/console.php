@@ -156,6 +156,7 @@ HELP;
 			$random_ret = \Str::random();
 			try
 			{
+				$__original_line = $__line;
 				$__evalfile = tempnam(sys_get_temp_dir(), 'oil');
 				file_put_contents($__evalfile, '<?php'.PHP_EOL.$__line.';');
 				$ret = include($__evalfile);
@@ -186,14 +187,14 @@ HELP;
 			// Error was returned
 			if ($ret === $random_ret)
 			{
-				if ($e instanceOf \Throwable)
+				if (isset($e) and $e instanceof \Throwable)
 				{
 					\Cli::error('Parse Error - ' . $e->getMessage());
 					\Cli::error('              in ' . $e->getFile() . ' at line '.$e->getLine());
 				}
 				else
 				{
-					\Cli::error('Parse Error - ' . $__line);
+					\Cli::error('Parse Error - ' . $__original_line);
 				}
 				\Cli::beep();
 			}

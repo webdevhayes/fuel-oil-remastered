@@ -154,7 +154,7 @@ CONF;
 	 */
 	public static function controller($args, $build = true)
 	{
-		if ( ! ($name = \Str::lower(array_shift($args))))
+		if ( ! ($name = \Str::lower((string) array_shift($args))))
 		{
 			throw new Exception('No controller name was provided.');
 		}
@@ -270,7 +270,7 @@ PRESENTER;
 	 */
 	public static function model($args, $build = true)
 	{
-		$singular = \Inflector::singularize(\Str::lower(array_shift($args)));
+		$singular = \Inflector::singularize(\Str::lower((string) array_shift($args)));
 
 		$args = static::normalize_args($args);
 
@@ -705,16 +705,8 @@ MODEL;
 
 		if ( ! \Cli::option('no-migration'))
 		{
-			if ( ! empty($args))
-			{
-				array_unshift($args, 'create_'.$plural);
-				static::migration($args, false);
-			}
-
-			else
-			{
-				throw new \Exception('Not enough arguments to create this migration.');
-			}
+			array_unshift($args, 'create_'.$plural);
+			static::migration($args, false);
 		}
 
 		$build and static::build();
@@ -725,7 +717,7 @@ MODEL;
 	 */
 	public static function module($args)
 	{
-		if ( ! ($module_name = strtolower(array_shift($args)) ) )
+		if ( ! ($module_name = strtolower((string) array_shift($args)) ) )
 		{
 			throw new Exception('No module name has been provided.');
 		}
@@ -839,7 +831,7 @@ VIEW;
 	public static function migration($args, $build = true)
 	{
 		// Get the migration name
-		$migration_name = \Str::lower(str_replace(array('-', '/'), '_', array_shift($args)));
+		$migration_name = \Str::lower(str_replace(array('-', '/'), '_', (string) array_shift($args)));
 
 		// what type of migration do we have?
 		$type = explode('_', $migration_name);
@@ -984,7 +976,7 @@ VIEW;
 				}
 
 				// create_{table} or drop_{table} (with underscores in table name)
-				elseif (count($matches) !== 0)
+				else
 				{
 					$name = str_replace(array('create_', 'add_', 'drop_', '_to_'), array('create-', 'add-', 'drop-', '-to-'), $table_name);
 
@@ -1002,12 +994,6 @@ VIEW;
     						break;
     					}
     				}
-				}
-
-				// There is no subject here so just carry on with a normal empty migration
-				else
-				{
-					break;
 				}
 
 				// Call the magic action which returns an array($up, $down) for the migration
@@ -1065,7 +1051,7 @@ MIGRATION;
 	public static function task($args, $build = true)
 	{
 
-		if ( ! ($name = \Str::lower(array_shift($args))))
+		if ( ! ($name = \Str::lower((string) array_shift($args))))
 		{
 			throw new Exception('No task name was provided.');
 		}
@@ -1220,7 +1206,7 @@ HELP;
 	 */
 	public static function package($args, $build = true)
 	{
-		$name       = str_replace(array('/', '_', '-'), '', \Str::lower(array_shift($args)));
+		$name       = str_replace(array('/', '_', '-'), '', \Str::lower((string) array_shift($args)));
 		$class_name = ucfirst($name);
 		$vcs        = \Cli::option('vcs', \Cli::option('v', false));
 		$path       = \Cli::option('path', \Cli::option('p', PKGPATH));
