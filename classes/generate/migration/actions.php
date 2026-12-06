@@ -417,7 +417,7 @@ DOWN;
 				}
 				else
 				{
-					$field_opts[] = "'$option' => '$val'";
+					$field_opts[] = var_export($option, true).' => '.var_export((string) $val, true);
 				}
 			}
 			$field_opts = implode(', ', $field_opts);
