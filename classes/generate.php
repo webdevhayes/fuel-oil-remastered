@@ -54,7 +54,7 @@ class Generate
 	 */
 	public static function config($args)
 	{
-		$file = strtolower(array_shift($args));
+		$file = strtolower((string) array_shift($args));
 
 		if (empty($file))
 		{
